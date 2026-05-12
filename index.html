@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2026 by anonymous (http://jsbin.com/wuzafesuke/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.inside h1 {
+    font-size: 3rem;
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+.inside p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    max-width: 90%;
+}
+
+.hint {
+    position: absolute;
+    bottom: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <div class="card-inner">
+        <div class="front">
+            <img src="cover.png" alt="Birthday Cover">
+        </div>
+
+        <div class="inside">
+            <h1>🎉 Happy Birthday!</h1>
+            <p>
+                Happy Birthday, [His Name]!<br><br>
+                I know we’re far apart, but I’m really grateful to have you as my best friend.
+                You make life way more fun, and I hope this year is filled with happiness,
+                laughter, and lots of amazing memories.
+                <br><br>
+                Thank you for always being there for me.
+                You deserve the best birthday ever. ❤️
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="hint">Click the card to open ✨</div>
+
+<script>
+const card = document.getElementById('card');
+let opened = false;
+
+card.addEventListener('click', () => {
+    card.classList.toggle('open');
+
+    if (!opened) {
+        opened = true;
+
+        confetti({
+            particleCount: 200,
+            spread: 120,
+            origin: { y: 0.6 }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
